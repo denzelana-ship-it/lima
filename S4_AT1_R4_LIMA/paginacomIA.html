@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PixelGear eSports - Encontre tudo para montar seu setup gamer, com computadores completos e periféricos de qualidade.">
+    <title>PixelGear eSports | Setup Gamer &amp; Periféricos</title>
+
+    <!-- Importação do Google Fonts: Orbitron (Títulos Futuristas) e Plus Jakarta Sans (Leitura Moderna) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Estilização e Paleta de Cores Embutidas no HTML -->
+    <style>
+        /* ==========================================================================
+           1. Variáveis de Cores e Reset Global
+           ========================================================================== */
+        :root {
+            --bg-principal: #07090e;
+            --bg-superficie: #0f1420;
+            --bg-card: #141b29;
+            --bg-input: #0b0f19;
+            --ciano-neon: #00f0ff;
+            --roxo-neon: #9d4edd;
+            --verde-whatsapp: #25d366;
+            --texto-principal: #f8fafc;
+            --texto-secundario: #94a3b8;
+            --borda-card: rgba(255, 255, 255, 0.08);
+            --sombra-neon: 0 0 25px rgba(0, 240, 255, 0.22);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-principal);
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(157, 78, 221, 0.16) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.12) 0%, transparent 40%);
+            color: var(--texto-principal);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           2. Barra de Navegação Superior Fixa
+           ========================================================================== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(7, 9, 14, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--borda-card);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 1.5px;
+        }
+
+        .logo span {
+            color: var(--ciano-neon);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--texto-secundario);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--ciano-neon);
+        }
+
+        /* ==========================================================================
+           3. Hero Header (Destaque Principal)
+           ========================================================================== */
+        .hero {
+            text-align: center;
+            padding: 4.5rem 1.5rem 3.5rem;
+            border-bottom: 1px solid var(--borda-card);
+        }
+
+        .hero-content {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .tag-destaque {
+            display: inline-block;
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--ciano-neon);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #ffffff 30%, var(--ciano-neon) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p.tagline {
+            color: var(--texto-secundario);
+            font-size: 1.08rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero p.tagline strong {
+            color: #ffffff;
+        }
+
+        .hero-acoes {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primario, .btn-secundario {
+            padding: 0.85rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primario {
+            background: linear-gradient(135deg, var(--ciano-neon), var(--roxo-neon));
+            color: #07090e;
+            box-shadow: var(--sombra-neon);
+        }
+
+        .btn-secundario {
+            background: var(--bg-card);
+            color: #ffffff;
+            border: 1px solid var(--borda-card);
+        }
+
+        .btn-primario:hover, .btn-secundario:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           4. Layout Principal e Seção Sobre a Loja
+           ========================================================================== */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem;
+        }
+
+        section {
+            margin-bottom: 4.5rem;
+        }
+
+        .secao-cabecalho {
+            margin-bottom: 1.75rem;
+        }
+
+        .secao-cabecalho h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.7rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .secao-cabecalho h2::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 28px;
+            background: linear-gradient(180deg, var(--ciano-neon), var(--roxo-neon));
+            border-radius: 4px;
+        }
+
+        .secao-cabecalho p {
+            color: var(--texto-secundario);
+        }
+
+        .sobre-loja {
+            background-color: var(--bg-superficie);
+            border: 1px solid var(--borda-card);
+            border-radius: 16px;
+            padding: 2.25rem;
+        }
+
+        .texto-sobre {
+            color: var(--texto-secundario);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .texto-sobre strong {
+            color: var(--ciano-neon);
+        }
+
+        .diferenciais-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .diferencial-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda-card);
+            border-radius: 12px;
+            padding: 1.4rem;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .diferencial-card:hover {
+            border-color: rgba(0, 240, 255, 0.45);
+            transform: translateY(-3px);
+        }
+
+        .diferencial-card h3 {
+            color: var(--ciano-neon);
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .diferencial-card p {
+            color: var(--texto-secundario);
+            font-size: 0.9rem;
+        }
+
+        /* ==========================================================================
+           5. Vitrine de Produtos
+           ========================================================================== */
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .produto {
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda-card);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .produto:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 240, 255, 0.5);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .img-container {
+            position: relative;
+            overflow: hidden;
+            height: 205px;
+        }
+
+        .badge-produto {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 2;
+            background: rgba(7, 9, 14, 0.88);
+            color: var(--ciano-neon);
+            border: 1px solid rgba(0, 240, 255, 0.45);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .produto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .produto:hover img {
+            transform: scale(1.06);
+        }
+
+        .produto-info {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .produto-info h3 {
+            font-size: 1.12rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .produto-info p {
+            color: var(--texto-secundario);
+            font-size: 0.92rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .produto-rodape {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--borda-card);
+        }
+
+        .preco-label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--texto-secundario);
+            text-transform: uppercase;
+        }
+
+        .produto-rodape .preco {
+            color: var(--ciano-neon);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            margin: 0;
+        }
+
+        /* ==========================================================================
+           6. Formulário de Orçamento e Fieldsets
+           ========================================================================== */
+        form {
+            background-color: var(--bg-superficie);
+            border: 1px solid var(--borda-card);
+            border-radius: 16px;
+            padding: 2.25rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        fieldset {
+            border: 1px solid var(--borda-card);
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        legend {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            color: var(--ciano-neon);
+            background-color: var(--bg-superficie);
+            border: 1px solid var(--borda-card);
+            padding: 0.3rem 0.85rem;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .campo {
+            margin-bottom: 1.25rem;
+        }
+
+        .campo:last-child {
+            margin-bottom: 0;
+        }
+
+        label, .titulo-grupo {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.45rem;
+            color: var(--texto-principal);
+        }
+
+        .opcao-check {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        label.inline {
+            display: inline;
+            font-weight: 400;
+            margin-bottom: 0;
+            margin-left: 0.55rem;
+            color: var(--texto-secundario);
+            cursor: pointer;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            accent-color: var(--ciano-neon);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background-color: var(--bg-input);
+            border: 1px solid var(--borda-card);
+            border-radius: 8px;
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--ciano-neon);
+            box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.12);
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 0.7rem;
+            background-color: var(--bg-input);
+            border: 1px dashed rgba(0, 240, 255, 0.4);
+            border-radius: 8px;
+            color: var(--texto-secundario);
+            cursor: pointer;
+        }
+
+        input[type="file"]::file-selector-button {
+            background-color: rgba(0, 240, 255, 0.15);
+            color: var(--ciano-neon);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-right: 0.75rem;
+            cursor: pointer;
+        }
+
+        /* ==========================================================================
+           7. Botões de Ação e Banner WhatsApp
+           ========================================================================== */
+        .acoes-formulario {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: flex-end;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--borda-card);
+        }
+
+        button {
+            padding: 0.9rem 1.8rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        .btn-orcamento {
+            background: linear-gradient(135deg, var(--ciano-neon), var(--roxo-neon));
+            color: #07090e;
+            box-shadow: var(--sombra-neon);
+        }
+
+        .btn-reset {
+            background-color: #1e293b;
+            color: var(--texto-principal);
+            border: 1px solid var(--borda-card);
+        }
+
+        .banner-whatsapp {
+            background: linear-gradient(135deg, var(--bg-card) 0%, #102a22 100%);
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            border-radius: 16px;
+            padding: 2.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .banner-whatsapp h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .banner-whatsapp p {
+            color: var(--texto-secundario);
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            padding: 1rem 1.8rem;
+            background-color: var(--verde-whatsapp);
+            color: #07090e;
+            text-decoration: none;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.25);
+            transition: transform 0.2s ease;
+        }
+
+        .btn-whatsapp:hover {
+            transform: scale(1.03);
+        }
+
+        /* ==========================================================================
+           8. Rodapé (Footer)
+           ========================================================================== */
+        footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            border-top: 1px solid var(--borda-card);
+            color: var(--texto-secundario);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                display: none;
+            }
+
+            form, .sobre-loja {
+                padding: 1.25rem;
+            }
+
+            .acoes-formulario button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Navegação Superior Fixa -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">PIXEL<span>GEAR</span></a>
+            <ul class="nav-links">
+                <li><a href="#sobre">Sobre a Loja</a></li>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#orcamento">Montar Setup</a></li>
+                <li><a href="#atendimento">Atendimento</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Cabeçalho Principal (Hero Section) -->
+    <header class="hero">
+        <div class="hero-content">
+            <span class="tag-destaque">⚡ TEMPORADA 2026 • HIGH PERFORMANCE GAMING</span>
+            <h1>PixelGear eSports</h1>
+            <p class="tagline">
+                <strong>Bem-vindo à PixelGear!</strong><br>
+                Encontre tudo para montar seu setup gamer, com computadores completos e periféricos de qualidade.
+            </p>
+            <div class="hero-acoes">
+                <a href="#orcamento" class="btn-primario">🚀 Personalizar Meu Setup</a>
+                <a href="#produtos" class="btn-secundario">Ver Produtos</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal da Página -->
+    <main>
+
+        <!-- Seção 1: Sobre a PixelGear e Diferenciais -->
+        <section id="sobre" class="sobre-loja">
+            <div class="secao-cabecalho">
+                <h2>Sobre a PixelGear</h2>
+                <p>Feita por gamers, para gamers: performance extrema e qualidade garantida.</p>
+            </div>
+
+            <p class="texto-sobre">
+                Nascida no coração da cena eSports, a <strong>PixelGear</strong> oferece computadores completos e periféricos selecionados para que a sua única preocupação seja vencer a partida.
+            </p>
+
+            <div class="diferenciais-grid">
+                <article class="diferencial-card">
+                    <h3>⚡ Máximo Desempenho</h3>
+                    <p>Componentes testados para rodar seus jogos favoritos com fluidez.</p>
+                </article>
+                <article class="diferencial-card">
+                    <h3>🛠️ Setup Sob Medida</h3>
+                    <p>Personalize configurações, periféricos e receba tudo pronto para jogar.</p>
+                </article>
+                <article class="diferencial-card">
+                    <h3>🛡️ Suporte Especializado</h3>
+                    <p>Atendimento rápido e garantia total em toda a linha gamer.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Seção 2: Vitrine com os 5 Produtos Originais -->
+        <section id="produtos">
+            <div class="secao-cabecalho">
+                <h2>Monte seu Setup Gamer</h2>
+                <p>Confira nossa linha completa de computadores e periféricos RGB.</p>
+            </div>
+
+            <div class="grid-produtos">
+                <!-- Produto 1 -->
+                <article class="produto">
+                    <div class="img-container">
+                        <span class="badge-produto">MAIS VENDIDO</span>
+                        <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=600&q=80" alt="PC gamer completo">
+                    </div>
+                    <div class="produto-info">
+                        <h3>1. PC Gamer Completo</h3>
+                        <p>Processador Ryzen 5, 16GB de RAM, SSD de 512GB e placa de vídeo dedicada.</p>
+                        <div class="produto-rodape">
+                            <span class="preco-label">À vista no PIX</span>
+                            <p class="preco"><strong>Preço: R$ 3.499,90</strong></p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Produto 2 -->
+                <article class="produto">
+                    <div class="img-container">
+                        <span class="badge-produto">FULL HD</span>
+                        <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600&q=80" alt="Monitor gamer">
+                    </div>
+                    <div class="produto-info">
+                        <h3>2. Monitor Gamer 24 Polegadas</h3>
+                        <p>Tela Full HD para imagens nítidas e uma ótima experiência nos jogos.</p>
+                        <div class="produto-rodape">
+                            <span class="preco-label">À vista no PIX</span>
+                            <p class="preco"><strong>Preço: R$ 899,90</strong></p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Produto 3 -->
+                <article class="produto">
+                    <div class="img-container">
+                        <span class="badge-produto">ILUMINAÇÃO RGB</span>
+                        <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80" alt="Teclado gamer RGB">
+                    </div>
+                    <div class="produto-info">
+                        <h3>3. Teclado Gamer RGB</h3>
+                        <p>Teclado com iluminação RGB, ideal para jogar e digitar.</p>
+                        <div class="produto-rodape">
+                            <span class="preco-label">À vista no PIX</span>
+                            <p class="preco"><strong>Preço: R$ 179,90</strong></p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Produto 4 -->
+                <article class="produto">
+                    <div class="img-container">
+                        <span class="badge-produto">ALTA PRECISÃO</span>
+                        <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=600&q=80" alt="Mouse gamer">
+                    </div>
+                    <div class="produto-info">
+                        <h3>4. Mouse Gamer RGB</h3>
+                        <p>Mouse preciso e confortável para jogos e atividades do dia a dia.</p>
+                        <div class="produto-rodape">
+                            <span class="preco-label">À vista no PIX</span>
+                            <p class="preco"><strong>Preço: R$ 99,90</strong></p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Produto 5 -->
+                <article class="produto">
+                    <div class="img-container">
+                        <span class="badge-produto">COM MICROFONE</span>
+                        <img src="https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=600&q=80" alt="Fone de ouvido gamer">
+                    </div>
+                    <div class="produto-info">
+                        <h3>5. Fone de Ouvido Gamer</h3>
+                        <p>Fone com microfone integrado para ouvir os jogos e conversar com seus amigos.</p>
+                        <div class="produto-rodape">
+                            <span class="preco-label">À vista no PIX</span>
+                            <p class="preco"><strong>Preço: R$ 149,90</strong></p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Seção 3: Configurador de PC e Formulário de Orçamento -->
+        <section id="orcamento">
+            <div class="secao-cabecalho">
+                <h2>Solicite seu Orçamento Personalizado</h2>
+                <p>Preencha seus dados, personalize o PC Gamer e selecione os periféricos da loja que deseja incluir.</p>
+            </div>
+
+            <form action="#" method="post" enctype="multipart/form-data">
+                <div class="form-grid">
+                    
+                    <!-- Fieldset 1: Coleta de Dados do Cliente -->
+                    <fieldset>
+                        <legend>01. Dados do Cliente</legend>
+
+                        <div class="campo">
+                            <label for="nome">Nome Completo:*</label>
+                            <input type="text" id="nome" name="nome" placeholder="Ex: Gabriel Costa" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="email">E-mail Principal:*</label>
+                            <input type="email" id="email" name="email" placeholder="gabriel@exemplo.com" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="telefone">WhatsApp para Contato:*</label>
+                            <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required>
+                        </div>
+
+                        <!-- Campo de envio de arquivos -->
+                        <div class="campo">
+                            <label for="arquivo_setup">Anexar Print ou Lista de Peças (PNG, JPG, PDF):</label>
+                            <input type="file" id="arquivo_setup" name="arquivo_setup" accept="image/*,.pdf">
+                        </div>
+                    </fieldset>
+
+                    <!-- Fieldset 2: Personalização do Setup -->
+                    <fieldset>
+                        <legend>02. Configuração do Setup</legend>
+
+                        <!-- Lista de Menu (Select) -->
+                        <div class="campo">
+                            <label for="pc_base">Configuração do PC Gamer:*</label>
+                            <select id="pc_base" name="pc_base" required>
+                                <option value="pc_completo" selected>1. PC Gamer Completo — Ryzen 5, 16GB RAM, SSD 512GB (R$ 3.499,90)</option>
+                                <option value="pc_upgrade">Upgrade — Ryzen 7, 32GB RAM, SSD 1TB (Sob Consulta)</option>
+                                <option value="apenas_perifericos">Não preciso de PC (Apenas Periféricos)</option>
+                            </select>
+                        </div>
+
+                        <!-- Opções Radio -->
+                        <div class="campo">
+                            <span class="titulo-grupo">Objetivo Principal do Setup:*</span><br>
+                            <div class="opcao-check">
+                                <input type="radio" id="jogos" name="objetivo" value="jogos" checked>
+                                <label for="jogos" class="inline">Jogos Eletrônicos / eSports</label>
+                            </div>
+                            <div class="opcao-check">
+                                <input type="radio" id="streaming" name="objetivo" value="streaming">
+                                <label for="streaming" class="inline">Live Stream / Criação de Conteúdo</label>
+                            </div>
+                            <div class="opcao-check">
+                                <input type="radio" id="trabalho" name="objetivo" value="trabalho">
+                                <label for="trabalho" class="inline">Estudos e Trabalho do Dia a Dia</label>
+                            </div>
+                        </div>
+
+                        <!-- Opções Checkbox com os periféricos da loja -->
+                        <div class="campo">
+                            <span class="titulo-grupo">Incluir Periféricos da Loja:</span><br>
+                            <div class="opcao-check">
+                                <input type="checkbox" id="chk_monitor" name="perifericos[]" value="monitor">
+                                <label for="chk_monitor" class="inline">2. Monitor Gamer 24 Polegadas (R$ 899,90)</label>
+                            </div>
+                            <div class="opcao-check">
+                                <input type="checkbox" id="chk_teclado" name="perifericos[]" value="teclado">
+                                <label for="chk_teclado" class="inline">3. Teclado Gamer RGB (R$ 179,90)</label>
+                            </div>
+                            <div class="opcao-check">
+                                <input type="checkbox" id="chk_mouse" name="perifericos[]" value="mouse">
+                                <label for="chk_mouse" class="inline">4. Mouse Gamer RGB (R$ 99,90)</label>
+                            </div>
+                            <div class="opcao-check">
+                                <input type="checkbox" id="chk_fone" name="perifericos[]" value="fone">
+                                <label for="chk_fone" class="inline">5. Fone de Ouvido Gamer (R$ 149,90)</label>
+                            </div>
+                        </div>
+
+                        <!-- Campo Textarea -->
+                        <div class="campo">
+                            <label for="observacoes">Personalização ou Dúvidas sobre os Produtos:</label>
+                            <textarea id="observacoes" name="observacoes" rows="3" placeholder="Informe os jogos que pretende rodar ou tire suas dúvidas sobre os produtos..."></textarea>
+                        </div>
+                    </fieldset>
+
+                </div>
+
+                <!-- Botões de Ação do Formulário -->
+                <div class="acoes-formulario">
+                    <button type="submit" class="btn-orcamento">🚀 Solicitar Orçamento</button>
+                    <button type="reset" class="btn-reset">🧹 Limpar Campos</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Seção 4: Atendimento e Vendas -->
+        <section id="atendimento">
+            <div class="banner-whatsapp">
+                <div>
+                    <h2>Atendimento e Vendas</h2>
+                    <p>Gostou dos produtos? Entre em contato para fazer seu pedido!</p>
+                </div>
+                <a href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                    <strong>💬 COMPRAR AGORA VIA WHATSAPP</strong>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé Institucional -->
+    <footer>
+        <p><i>"O melhor para o seu setup está aqui!"</i> — PixelGear Team 2026</p>
+    </footer>
+
+</body>
+</html>
