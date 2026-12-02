@@ -1,0 +1,61 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 20px;
+    background: white;
+    color: black;
+    font-family: Arial;
+}
+
+header, footer {
+    background: rgba(0, 0, 0, 0);
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+
+main {
+    max-width: 1000px;
+    margin: auto;
+}
+
+h1, h2, h3 {
+    color: blue;
+}
+
+section {
+    margin: 30px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 5px;
+}
+
+th {
+    background: blue;
+    color: white;
+}
+
+fieldset {
+    margin: 15px 0;
+    border: 1px solid #0066cc;
+}
+
+input, select, textarea {
+    padding: 5px;
+}
+
+button {
+    background: blue;
+    color: white;
+    border: none;
+    padding: 8px;
+}
